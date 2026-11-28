@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Tính tiền phải trả theo lãi đơn</h3>
+    
+    <label>Số tiền vay (triệu đồng):</label><br>
+    <input type="number" id="tienVay" placeholder="Ví dụ: 50"><br><br>
+
+    <label>Lãi suất (%/năm):</label><br>
+    <input type="number" id="laiSuat" placeholder="Ví dụ: 8"><br><br>
+
+    <label>Số năm (n):</label><br>
+    <input type="number" id="soNam" placeholder="Ví dụ: 2"><br><br>
+
+    <button onclick="tinhLaiDon()">Tính kết quả</button>
+
+    <p id="ketQua"></p>
+
+    <script>
+        function tinhLaiDon() {
+            let tienVay = parseFloat(document.getElementById("tienVay").value);
+            let laiSuat = parseFloat(document.getElementById("laiSuat").value);
+            let soNam = parseInt(document.getElementById("soNam").value);
+
+            if (isNaN(tienVay) || isNaN(laiSuat) || isNaN(soNam) || tienVay < 0 || laiSuat < 0 || soNam < 0) {
+                document.getElementById("ketQua").innerText = "Vui lòng nhập đầy đủ số hợp lệ!";
+                return;
+            }
+
+            let tienLaiMotNam = tienVay * (laiSuat / 100);
+            let tongTien = tienVay + soNam * tienLaiMotNam;
+
+            document.getElementById("ketQua").innerText = 
+                `Tổng số tiền phải trả sau ${soNam} năm là: ${tongTien} triệu đồng.`;
+        }
+    </script>
+</body>
+</html>
